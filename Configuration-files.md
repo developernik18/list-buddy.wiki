@@ -35,7 +35,9 @@
 ```
 
 
-# tailwindconfig.json
+# tailwind.config.json
+- For tailwind CSS configuration
+- extended colors by adding more colors.
 
 ```
 
