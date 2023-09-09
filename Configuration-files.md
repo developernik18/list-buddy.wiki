@@ -1,6 +1,8 @@
 # tsconfig.json
 - For typescript configuration
 - typescript adds type safety for larger and complex code base.
+
+**Changes:**
 - no changes from default
 
 ```
@@ -39,6 +41,8 @@
 # tailwind.config.json
 - For tailwind CSS configuration
 - Tailwind CSS is utility-first CSS Framework for rapidly building custom user interfaces.
+
+**Changes**
 - extended colors by adding more colors.
 
 ```
@@ -78,7 +82,11 @@ export default config
 
 
 # postcss.config.json
-- to configure postCSS
+- for postCSS configuration
+- provides a large ecosystem of plugins to perform different functionalities like linting, minifying, inserting vendor prefixes etc.
+
+**Changes**
+- No changes from default
 
 ```
 module.exports = {
@@ -87,6 +95,5 @@ module.exports = {
     autoprefixer: {},
   },
 }
-
 
 ```
