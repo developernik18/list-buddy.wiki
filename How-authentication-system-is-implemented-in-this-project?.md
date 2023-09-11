@@ -220,3 +220,44 @@ export async function GET(request: NextRequest) {
 
 
 ```
+
+# After sign up or log in: 
+- location of layout.tsx : **app/(auth)/layout.tsx**
+- if not logged in, redirect to login
+- used cookies for the server component
+
+```
+
+import '../globals.css'
+import type { Metadata } from 'next'
+import AuthHeader from "@/components/AuthHeader";
+import { createServerComponentClient } from '@supabase/auth-helpers-nextjs';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+
+export const metadata: Metadata = {
+  title: 'List Buddy',
+  description: 'Create list and share with your buddies',
+}
+
+export default async function RootLayout({children,}: {children: React.ReactNode}) {
+  const supabase = createServerComponentClient({ cookies });
+  const {data} = await supabase.auth.getSession();
+
+  if(data.session) {
+    redirect("/");
+  }
+
+  return (
+    <html lang="en">
+      <body>
+        <AuthHeader/>
+        {children}
+      </body>
+    </html>
+  )
+}
+
+
+
+```
