@@ -194,9 +194,11 @@ export default function Verify() {
 
 ```
 
-## 5. Create callback.ts route for user verification
+## 5. Create callback route for user verification
 - Email verification
 - Redirection after email verification.
+- callback path in the project : **app/(auth)/api/auth/callback/route.ts**
+- callback url in the project: **website-address/api/auth/callback**
 
 ```
 
