@@ -194,7 +194,9 @@ export default function Verify() {
 
 ```
 
-## Create callback route for user verification
+## Create callback.ts route for user verification
+- Email verification
+- Redirection after email verification.
 
 ```
 
