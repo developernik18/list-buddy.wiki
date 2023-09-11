@@ -98,7 +98,7 @@ export default function SignUp() {
 
 ```
 
-## 2. Create AuthForm
+## 2. Create AuthForm.tsx
 
 AuthForm component is created for form that will take email and password as input and run handleSubmit function onSubmit event.
 
@@ -148,5 +148,29 @@ export default function AuthForm({ handleSubmit} : {handleSubmit(ev: FormEvent, 
   )
 }
 
+
+```
+
+## Create AuthForm.module.css
+
+CSS for AuthForm module 
+
+```
+.form {
+  @apply bg-white p-10 shadow-md flex flex-col 
+  items-center justify-center gap-4
+}
+
+.label {
+  @apply flex flex-col gap-1
+}
+
+.label > span {
+  @apply text-lg
+}
+
+.label > input {
+  @apply w-72 bg-gray-100 px-4 py-2
+}
 
 ```
