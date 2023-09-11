@@ -1,4 +1,4 @@
-# Manual Configuration for authentication in next.js proejct.
+_**Manual Configuration for authentication in next.js proejct.**_
 
 
 ## 1. Install two libraries related to supabase
