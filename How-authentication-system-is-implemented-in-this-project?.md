@@ -222,9 +222,9 @@ export async function GET(request: NextRequest) {
 ```
 
 # After sign up or log in: 
-- location of layout.tsx : **app/(auth)/layout.tsx**
-- if not logged in, redirect to login
-- used cookies for the server component
+- file location of layout of dashboard in project : **app/(auth)/layout.tsx**
+- if logged in, redirect to dashboard
+- used cookies manually for the server component to get user session.
 
 ```
 
