@@ -50,7 +50,7 @@ import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
 
 
 // useRouter is used to create router which is used to redirect the 
-// user to verify page. To inform user about need for verification.
+// user to the verify page. 
 import { useRouter } from "next/navigation"
 
 
