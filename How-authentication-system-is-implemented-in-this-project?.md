@@ -222,7 +222,11 @@ export async function GET(request: NextRequest) {
 ```
 
 # After sign up or log in: 
-- file location of layout of dashboard in project : **app/(auth)/layout.tsx**
+
+
+## 1. Auth Layout
+
+- file location of layout of Auth in project : **app/(auth)/layout.tsx**
 - if logged in, redirect to dashboard
 - used cookies manually for the server component to get user session.
 
@@ -255,6 +259,96 @@ export default async function RootLayout({children,}: {children: React.ReactNode
         {children}
       </body>
     </html>
+  )
+}
+
+
+```
+
+## 2. Dashboard Layout
+
+- file location of layout of dashboard in project : **app/(dashboard)/layout.tsx**
+- if not logged in, redirect to login
+- used cookies manually for the server component to get user session.
+
+
+```
+
+import '../globals.css'
+import type { Metadata } from 'next'
+import DashboardHeader from '@/components/DashboardHeader'
+import { createServerComponentClient } from '@supabase/auth-helpers-nextjs'
+import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
+
+export const metadata: Metadata = {
+  title: 'List Buddy',
+  description: 'Create list and share with your buddies',
+}
+
+export default async function RootLayout({children,}: {children: React.ReactNode}) {
+  const supabase = createServerComponentClient({ cookies });
+  const {data} = await supabase.auth.getSession();
+
+  if(!data.session) {
+    redirect("/login");
+  }
+
+  return (
+    <html lang="en">
+      <body>
+        <DashboardHeader user={data.session?.user}/>
+      
+        {children}
+      </body>
+    </html>
+  )
+}
+
+
+```
+
+## 3. DashboardHeader component
+- location of dashboard component : **app/components/DasbhoardHeader.tsx**
+- importing User type from superbase to declare type of the user prop
+- user object contains numerous information, including user.email which we show in this component
+
+```
+
+import Link from "next/link"
+import LogoutButton from "./LogoutButton"
+import { User } from "@supabase/supabase-js"
+
+type userType = {
+  user: User | undefined
+}
+
+export default function DashboardHeader({user}: userType) {
+  return (
+    <header className=" shadow-sm px-10 py-4">
+      <div className="container mx-auto flex flex-row justify-between items-center">
+        <Link href={"/"} className="logo">
+          List Buddy
+        </Link>
+        <nav className="nav">
+          {user && (
+            <div className="flex flex-row items-center gap-10">
+              <Link href={"/profile"} className="hidden sm:block">
+                {user.email}
+              </Link>
+              <LogoutButton />
+            </div>
+          )}
+
+          {!user && (
+            <Link href={"/login"}>
+              Login
+            </Link>
+          )}
+
+        </nav>
+      </div>
+    </header>
   )
 }
 
