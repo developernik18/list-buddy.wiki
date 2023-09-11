@@ -30,6 +30,9 @@ To allow user to create their own account we will need to create a sign up funct
 
 ## 1. Create Sign Up page.
 
+Sign up page path in project : **app/(auth)/sign-up/page.tsx**
+
+Sign up page path in url : **website-address/sign-up**
 
 ```
 "use client"
