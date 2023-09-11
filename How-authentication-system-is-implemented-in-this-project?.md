@@ -151,7 +151,7 @@ export default function AuthForm({ handleSubmit} : {handleSubmit(ev: FormEvent, 
 
 ```
 
-## Create AuthForm.module.css
+## 3. Create AuthForm.module.css
 
 CSS for AuthForm module 
 
