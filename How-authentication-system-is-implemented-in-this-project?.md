@@ -459,7 +459,7 @@ export default function SignUp() {
 
 # Session refresh
 
-- Sometimes cookie get expired and in case user had not logged out to maintain session a middleware is used
+- Sometimes cookie get expired. In the case that user had not logged out we need to maintain session, and that's why a middleware is used
 
 - location of middleware file : app/middleware.ts
  
