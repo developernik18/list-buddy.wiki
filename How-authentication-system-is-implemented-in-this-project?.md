@@ -456,3 +456,26 @@ export default function SignUp() {
 
 
 ```
+
+# Session refresh
+
+- Sometimes cookie get expired and in case user had not logged out to maintain session a middleware is used
+
+- location of middleware file : app/middleware.ts
+ 
+
+```
+
+import { createMiddlewareClient } from '@supabase/auth-helpers-nextjs'
+import { NextResponse } from 'next/server'
+
+import type { NextRequest } from 'next/server'
+
+export async function middleware(req: NextRequest) {
+  const res = NextResponse.next()
+  const supabase = createMiddlewareClient({ req, res })
+  await supabase.auth.getSession()
+  return res
+}
+
+```
