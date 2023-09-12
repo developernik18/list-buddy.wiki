@@ -355,7 +355,7 @@ export default function DashboardHeader({user}: userType) {
 
 ```
 
-# For Logout
+# Create Logout Functionality
 To logout a user we will only need to create a button component which allows for user to sign out and call it from header component.
 
 ```
@@ -387,6 +387,70 @@ export default function LogoutButton() {
     <button className="primary-button" onClick={handleLogout}>
       Logout
     </button>
+  )
+}
+
+
+```
+
+# Create Login Functionality
+
+
+To allow user to log in their own account we will need to create a login functionality.
+
+## 1. Create Login Page
+
+Login page path in project : app/(auth)/login/page.tsx
+
+Login page path in url : website-address/login
+
+AuthForm is the same one which is used for sign up. Only the function that is passed to the Authform is for login instead of sign up.
+
+```
+"use client"
+
+import { FormEvent, useState } from "react";
+import AuthForm from "../AuthForm";
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import { useRouter } from "next/navigation";
+
+export default function SignUp() {
+  const [error, setError] = useState('');
+  const supabase = createClientComponentClient();
+  const router = useRouter();
+
+  const handleSubmit = async (ev: FormEvent, email: string, password: string) => {
+    ev.preventDefault();
+    setError('');
+
+    const {error} = await supabase.auth.signInWithPassword({
+      email,
+      password
+    })
+
+    if(error) {
+      setError(error.message);
+    }
+
+    if(!error) {
+      router.push("/");
+    }
+
+  }
+
+  return (
+    <main className="flex flex-col items-center bg-gray-100 pb-48">
+      <h2 className=" text-2xl py-16 text-primary-default font-semibold">
+        Login
+      </h2>
+
+      <AuthForm handleSubmit= {handleSubmit} />
+      {error && (
+        <div className="error">
+          {error}
+        </div>
+      )}
+    </main>
   )
 }
 
